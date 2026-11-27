@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import tkinter as tk
 from tkinter import ttk
 
@@ -25,15 +24,15 @@ from modules.dnsexfil import DnsExfilTab
 
 APP_NAME = "ncvq Red Team Kit"
 
-BG = "#101114"       # content background
-PANEL = "#17191e"    # sidebar
-FG = "#e3e6ec"       # primary text
-MUTED = "#7d828c"    # secondary text
-ACCENT = "#7aa2f7"   # active / focus
-CONSOLE = "#0b0c0f"  # output + input consoles
-FIELD = "#20232b"    # entry / combobox fields
-HOVER = "#23262e"    # nav + button hover
-BORDER = "#2b2e36"   # field + separator borders
+BG = "#101114"
+PANEL = "#17191e"
+FG = "#e3e6ec"
+MUTED = "#7d828c"
+ACCENT = "#7aa2f7"
+CONSOLE = "#0b0c0f"
+FIELD = "#20232b"
+HOVER = "#23262e"
+BORDER = "#2b2e36"
 
 TOOLS = {
     "Recon & Scan": ReconTab,
@@ -167,8 +166,6 @@ class App(tk.Tk):
             b.configure(style="NavActive.TButton" if n == name else "Nav.TButton")
 
     def _theme_text(self):
-        # Theme every tk.Text / ScrolledText console in one place, so modules
-        # and BaseTab stay untouched and new consoles inherit the dark look.
         for opt, val in (
             ("background", CONSOLE), ("foreground", FG),
             ("insertBackground", ACCENT), ("selectBackground", "#2d3a5e"),
