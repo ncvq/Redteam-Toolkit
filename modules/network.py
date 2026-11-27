@@ -28,7 +28,6 @@ class NetworkTab(BaseTab):
 
         self.log("[network] sweep a /24 (enter prefix), grab banners, trace routes.")
 
-    # -- ping sweep ---------------------------------------------------------
     def do_ping(self):
         prefix = self.target.get().strip().rstrip(".")
         if not prefix:
@@ -72,7 +71,6 @@ class NetworkTab(BaseTab):
             t.join()
         self.log(f"[*] done. {len(alive)} hosts up.")
 
-    # -- banner grab --------------------------------------------------------
     def do_banner(self):
         host = normalize_host(self.target.get())
         if not host:
@@ -101,7 +99,6 @@ class NetworkTab(BaseTab):
         except Exception as e:
             self.log(f"[!] {e}")
 
-    # -- traceroute ---------------------------------------------------------
     def do_trace(self):
         host = normalize_host(self.target.get())
         if not host:

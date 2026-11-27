@@ -30,11 +30,9 @@ class EncodingTab(BaseTab):
 
         self.log("[encode] transforms read the top box, results print below.")
 
-    # -- helpers ------------------------------------------------------------
     def _out(self, label: str, value: str):
         self.log(f"[{label}]\n{value}\n")
 
-    # -- transforms ---------------------------------------------------------
     def b64_enc(self):
         raw = self.get_input().encode()
         self._out("base64", base64.b64encode(raw).decode())

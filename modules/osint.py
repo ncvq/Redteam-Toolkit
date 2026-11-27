@@ -53,7 +53,6 @@ class OsintTab(BaseTab):
     def _key(self) -> str:
         return self.apikey.get().strip()
 
-    # -- shodan -------------------------------------------------------------
     def do_shodan(self):
         q = self._t()
         key = self._key()
@@ -107,7 +106,6 @@ class OsintTab(BaseTab):
         except Exception as e:
             self.log(f"[!] {e}")
 
-    # -- ip geo -------------------------------------------------------------
     def do_geo(self):
         ip = self._t()
         if not ip:
@@ -127,7 +125,6 @@ class OsintTab(BaseTab):
         except Exception as e:
             self.log(f"[!] {e}")
 
-    # -- dns ----------------------------------------------------------------
     def do_dns(self):
         dom = self._t()
         if not dom:
@@ -153,7 +150,6 @@ class OsintTab(BaseTab):
             except (FileNotFoundError, subprocess.TimeoutExpired):
                 break
 
-    # -- breaches -----------------------------------------------------------
     def do_hibp(self):
         email = self._t()
         key = self._key()
@@ -176,7 +172,6 @@ class OsintTab(BaseTab):
         except Exception as e:
             self.log(f"[!] {e}")
 
-    # -- google dorks -------------------------------------------------------
     def do_dorks(self):
         dom = self._t() or "example.com"
         dorks = [

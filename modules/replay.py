@@ -6,7 +6,7 @@ from tkinter import ttk, filedialog
 
 from utils import BaseTab
 
-CHROME_EPOCH_OFFSET = 11644473600  # seconds between 1601 and 1970
+CHROME_EPOCH_OFFSET = 11644473600
 
 
 def to_unix(exp) -> int:
@@ -16,9 +16,9 @@ def to_unix(exp) -> int:
         return 0
     if exp <= 0:
         return 0
-    if exp > 10 ** 15:          # chrome microseconds since 1601
+    if exp > 10 ** 15:
         return int(exp / 1_000_000 - CHROME_EPOCH_OFFSET)
-    if exp > 10 ** 12:          # milliseconds
+    if exp > 10 ** 12:
         return int(exp / 1000)
     return exp
 

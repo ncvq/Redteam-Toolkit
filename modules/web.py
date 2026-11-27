@@ -68,7 +68,6 @@ class WebTab(BaseTab):
                                      headers={"User-Agent": "Mozilla/5.0"})
         return urllib.request.urlopen(req, timeout=8)
 
-    # -- headers ------------------------------------------------------------
     def do_headers(self):
         base = self._base()
         if not base:
@@ -88,7 +87,6 @@ class WebTab(BaseTab):
         except Exception as e:
             self.log(f"[!] {e}")
 
-    # -- robots -------------------------------------------------------------
     def do_robots(self):
         base = self._base()
         if not base:
@@ -104,7 +102,6 @@ class WebTab(BaseTab):
         except Exception as e:
             self.log(f"[!] {e}")
 
-    # -- dir brute ----------------------------------------------------------
     def do_dirs(self):
         base = self._base()
         if not base:

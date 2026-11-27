@@ -82,7 +82,6 @@ class DdosTab(BaseTab):
         for t in threads:
             t.start()
 
-        # live rps reporting
         last = 0
         while time.time() < stop_at:
             time.sleep(1)

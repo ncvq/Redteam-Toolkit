@@ -130,7 +130,6 @@ class SprayTab(BaseTab):
                 raise RuntimeError("paramiko not installed")
             except Exception:
                 return False
-        # http-form
         uf = self.userfield.get()
         pf = self.passfield.get()
         needle = self.success.get()

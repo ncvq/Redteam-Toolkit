@@ -54,7 +54,6 @@ class CryptoTab(BaseTab):
         for algo in ALGOS:
             self.log(f"[{algo}] {self._hash(algo, data)}")
 
-    # -- cracker ------------------------------------------------------------
     def do_crack(self):
         target = self.target.get().strip().lower()
         path = self.wordlist.get().strip()
@@ -68,7 +67,6 @@ class CryptoTab(BaseTab):
         self.run_bg(self._crack, target, path)
 
     def _crack(self, target: str, path: str):
-        # infer algorithm from digest length
         by_len = {32: "md5", 40: "sha1", 64: "sha256", 128: "sha512"}
         algo = by_len.get(len(target))
         if not algo:

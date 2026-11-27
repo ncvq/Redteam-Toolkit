@@ -161,7 +161,6 @@ class LootTab(BaseTab):
         self.log("[loot] TLS on by default: self-signed cert, stealer skips "
                  "verification. uncheck for plain http.")
 
-    # -- loot store ---------------------------------------------------------
     def add_loot(self, kind: str, ip: str, data) -> None:
         entry = {
             "time": datetime.datetime.now().isoformat(timespec="seconds"),
@@ -208,7 +207,6 @@ th{{background:#24262b}}a{{color:#7aa2f7}}</style>
 <table><tr><th>time</th><th>type</th><th>source</th><th>count</th><th>data</th></tr>
 {body}</table>"""
 
-    # -- server lifecycle ---------------------------------------------------
     def do_start(self):
         if self.server:
             self.log("[!] already running")

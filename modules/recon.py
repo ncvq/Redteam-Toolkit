@@ -56,7 +56,6 @@ class ReconTab(BaseTab):
 
         self.log("[recon] ready. target field drives every action.")
 
-    # -- helpers ------------------------------------------------------------
     def _host(self) -> str | None:
         raw = self.target.get().strip()
         if not raw:
@@ -70,7 +69,6 @@ class ReconTab(BaseTab):
             self.log(f"[*] target normalized: {raw} -> {h}")
         return h
 
-    # -- port scan ----------------------------------------------------------
     def do_portscan(self):
         host = self._host()
         if not host:
@@ -122,7 +120,6 @@ class ReconTab(BaseTab):
             t.join()
         self.log(f"[*] done. {len(open_ports)} open: {sorted(open_ports)}")
 
-    # -- dns ----------------------------------------------------------------
     def do_dns(self):
         host = self._host()
         if not host:
@@ -147,7 +144,6 @@ class ReconTab(BaseTab):
         except socket.gaierror:
             pass
 
-    # -- whois --------------------------------------------------------------
     def do_whois(self):
         host = self._host()
         if not host:
@@ -155,7 +151,6 @@ class ReconTab(BaseTab):
         self.run_bg(self._whois, host)
 
     def _whois(self, host: str):
-        # ask IANA for the authoritative whois server, then query it
         def query(server: str, q: str) -> str:
             s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             s.settimeout(8)
@@ -187,7 +182,6 @@ class ReconTab(BaseTab):
         except Exception as e:
             self.log(f"[!] whois failed: {e}")
 
-    # -- subdomains ---------------------------------------------------------
     def do_subdomains(self):
         host = self._host()
         if not host:

@@ -48,7 +48,6 @@ class AdTab(BaseTab):
     def _base_dn(self) -> str:
         return ",".join("DC=" + p for p in self.domain.get().strip().split("."))
 
-    # -- LDAP enumeration ---------------------------------------------------
     def do_ldap(self):
         self.run_bg(self._ldap)
 
@@ -92,7 +91,6 @@ class AdTab(BaseTab):
         except Exception as e:
             self.log(f"[!] {e}")
 
-    # -- impacket helpers ---------------------------------------------------
     def _impacket(self, names: list[str]) -> str | None:
         for n in names:
             p = shutil.which(n)
